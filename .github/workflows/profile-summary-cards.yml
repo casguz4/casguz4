@@ -20,15 +20,54 @@ jobs:
     name: generate-github-profile-summary-cards
     steps:
       - uses: actions/checkout@v4
+
+      # Generates into profile-summary-card-output/tokyonight/.
+      # AUTO_PUSH is off so the cards can be recolored before they land.
+      # The generator only takes custom colors on its hosted endpoint, and
+      # that host is the one that broke this README before, so the cards
+      # are generated here and repainted below instead.
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
-          # Uses a personal access token when one is set, otherwise falls
-          # back to the token GitHub provides the workflow. The PAT is only
-          # needed to fold private activity into the totals.
           GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
           BRANCH_NAME: "master"
           THEME: "tokyonight"
           UTC_OFFSET: -5
-          AUTO_PUSH: true
+          AUTO_PUSH: false
+
+      # tokyonight's four chrome colors map onto Kings DS tokens. The
+      # per-language swatches are GitHub's own language colors and are
+      # deliberately left alone.
+      - name: Repaint cards in the Kings DS palette
+        run: |
+          set -euo pipefail
+          src=profile-summary-card-output/tokyonight
+          out=profile-summary-card-output/kings
+          if [ ! -d "$src" ]; then
+            echo "::error::$src was not generated"
+            exit 1
+          fi
+          rm -rf "$out"
+          mv "$src" "$out"
+          sed -i \
+            -e 's/#1a1b27/#1b151b/g' \
+            -e 's/#70a5fd/#f58e02/g' \
+            -e 's/#38bdae/#f1ede0/g' \
+            -e 's/#bf91f3/#5687ff/g' \
+            "$out"/*.svg
+          grep -q '#1b151b' "$out"/3-stats.svg
+
+      - name: Commit the cards
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-summary-card-output
+          if git diff --staged --quiet; then
+            echo "Cards unchanged."
+            exit 0
+          fi
+          git commit -m "Update profile summary cards"
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master

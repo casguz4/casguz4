@@ -1,8 +1,8 @@
 name: Generate snake animation
 
 on:
+  # Every 12 hours, so the snake stays in sync with recent commits.
   schedule:
-    # Every 12 hours, so the snake stays in sync with recent commits.
     - cron: "0 */12 * * *"
   push:
     branches:
@@ -21,15 +21,18 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      # Colors are Kings DS tokens: the snake is the accent, and the
+      # contribution cells ramp from the background through selection to
+      # primary. Dark and light use each theme's own values.
       - name: Generate snake from the contribution graph
         uses: Platane/snk@v3
         id: snake
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?palette=github-light
-            dist/snake-dark.svg?palette=github-dark
-            dist/snake.gif?color_snake=#94e2d5&color_dots=#1e1e2e,#45475a,#585b70,#94e2d5,#cba6f7
+            dist/snake.svg?color_snake=#ce7600&color_dots=#f8f5e8,#d8e3f8,#8fa6e4,#4a6ed0,#1e49ce
+            dist/snake-dark.svg?color_snake=#f58e02&color_dots=#1b151b,#1c2b66,#3450a8,#4570e0,#5687ff
+            dist/snake.gif?color_snake=#f58e02&color_dots=#1b151b,#1c2b66,#3450a8,#4570e0,#5687ff
 
       - name: Push generated files to the output branch
         uses: crazy-max/ghaction-github-pages@v4
