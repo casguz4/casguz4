@@ -51,12 +51,12 @@ TypeScript on the front, Go on the back, Neovim in the middle.
 
 <img
   alt="Top languages by number of repositories"
-  src="https://raw.githubusercontent.com/casguz4/casguz4/master/profile-summary-card-output/kings/1-repos-per-language.svg"
+  src="profile-summary-card-output/kings/1-repos-per-language.svg"
   height="200px"
 />
 <img
   alt="Top languages by number of commits"
-  src="https://raw.githubusercontent.com/casguz4/casguz4/master/profile-summary-card-output/kings/2-most-commit-language.svg"
+  src="profile-summary-card-output/kings/2-most-commit-language.svg"
   height="200px"
 />
 
@@ -90,13 +90,13 @@ TypeScript on the front, Go on the back, Neovim in the middle.
 />
 <img
   alt="Totals: stars, commits, PRs, issues and repositories contributed to"
-  src="https://raw.githubusercontent.com/casguz4/casguz4/master/profile-summary-card-output/kings/3-stats.svg"
+  src="profile-summary-card-output/kings/3-stats.svg"
   height="175px"
 />
 
 <img
   alt="The times of day I commit most"
-  src="https://raw.githubusercontent.com/casguz4/casguz4/master/profile-summary-card-output/kings/4-productive-time.svg"
+  src="profile-summary-card-output/kings/4-productive-time.svg"
 />
 
 </div>
